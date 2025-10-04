@@ -1,0 +1,134 @@
+
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8"></div>
+      <div class="card shadow-sm mb-4">
+        <div class="card-body text-center">
+          <h2 class="card-title mb-2"> Basic CRUD TODO Application</h2>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="bg-light p-4 rounded mb-4">
+            <h3 class="h5 mb-3">Add New Todo</h3>
+            <div class="mb-3">
+              <input type="text" [(ngModel)]="newTodo.title" placeholder="Enter todo title..." class="form-control"
+                required>
+            </div>
+            <div class="mb-3">
+              <textarea [(ngModel)]="newTodo.description" placeholder="Enter todo description..." class="form-control"
+                rows="3"></textarea>
+            </div>
+            <button (click)="addTodo()" class="btn btn-primary" [disabled]="!newTodo.title.trim()">
+              Add Todo
+            </button>
+          </div>
+
+          <div *ngIf="todos.length > 0">
+            <div class="card mb-3" *ngFor="let todo of todos" [class.bg-light]="todo.isCompleted">
+              <div class="card-body">
+                <div class="d-flex align-items-start">
+                  <div class="form-check me-3 mt-1">
+                    <input type="checkbox" [checked]="todo.isCompleted" (change)="toggleComplete(todo.id)"
+                      class="form-check-input">
+                  </div>
+
+                  <div class="flex-grow-1" (click)="openTodoModal(todo)" style="cursor: pointer;">
+                    <h5 class="card-title mb-2" [class.text-decoration-line-through]="todo.isCompleted"
+                      [class.text-muted]="todo.isCompleted">
+                      {{ todo.title }}
+                    </h5>
+                    <p class="card-text text-muted mb-2" *ngIf="todo.description">
+                      {{ todo.description.length > 50 ? (todo.description | slice:0:50) + '...' : todo.description }}
+                      <small class="text-primary d-block">Click to view full description</small>
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                      <small class="badge bg-secondary">Created: {{ todo.createdAt | date:'short' }}</small>
+                      <small class="badge bg-info" *ngIf="todo.updatedAt !== todo.createdAt">
+                        Updated: {{ todo.updatedAt | date:'short' }}
+                      </small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                  <button (click)="editTodo(todo.id)" class="btn btn-sm btn-outline-primary" *ngIf="!todo.isCompleted">
+                    Edit
+                  </button>
+                  <button (click)="deleteTodo(todo.id)" class="btn btn-sm btn-outline-danger">
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center py-5" *ngIf="todos.length === 0">
+            <div class="display-1 mb-3">📝</div>
+            <h3 class="h4 mb-2">No todos yet</h3>
+            <p class="text-muted">Create your first todo using the form above to get started!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- </div> -->
+
+<div class="modal fade show d-block" *ngIf="isModalOpen" (click)="closeModal()"
+  style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-lg" (click)="$event.stopPropagation()" *ngIf="selectedTodo">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ selectedTodo.title }}</h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="alert" [class.alert-success]="selectedTodo.isCompleted"
+          [class.alert-warning]="!selectedTodo.isCompleted">
+          <strong>Status:</strong>
+          <span class="badge ms-2" [class.bg-success]="selectedTodo.isCompleted"
+            [class.bg-warning]="!selectedTodo.isCompleted">
+            {{ selectedTodo.isCompleted ? 'Completed' : 'Pending' }}
+          </span>
+        </div>
+
+        <div class="mb-4">
+          <h6 class="fw-bold">Description</h6>
+          <div class="p-3 bg-light rounded border-start border-primary border-4"
+            *ngIf="selectedTodo.description; else noDescription">
+            {{ selectedTodo.description }}
+          </div>
+          <ng-template #noDescription>
+            <div class="p-3 bg-light rounded text-muted fst-italic text-center">
+              No description provided
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="bg-light p-3 rounded">
+          <div class="row">
+            <div class="col-sm-6 mb-2">
+              <strong>Created:</strong>
+              <div class="font-monospace small">{{ selectedTodo.createdAt | date:'medium' }}</div>
+            </div>
+            <div class="col-sm-6 mb-2" *ngIf="selectedTodo.updatedAt !== selectedTodo.createdAt">
+              <strong>Last Updated:</strong>
+              <div class="font-monospace small">{{ selectedTodo.updatedAt | date:'medium' }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="editTodo(selectedTodo.id); closeModal()"
+          *ngIf="!selectedTodo.isCompleted">
+          Edit Todo
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

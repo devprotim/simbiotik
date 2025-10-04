@@ -1,0 +1,237 @@
+.map-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.map-header {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.map-header h2 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.map-header p {
+  margin: 0;
+  color: #666;
+}
+
+.map-content {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.route-controls {
+  margin-bottom: 30px;
+}
+
+.location-inputs {
+  display: flex;
+  gap: 20px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.input-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #555;
+  font-weight: 500;
+}
+
+.location-select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  font-size: 16px;
+  background: white;
+}
+
+.location-select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.route-btn {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  min-width: 140px;
+}
+
+.route-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.route-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.map-display {
+  margin-bottom: 30px;
+}
+
+.mock-map {
+  position: relative;
+  height: 300px;
+  background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+  border: 2px solid #e1e5e9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.map-title {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(255,255,255,0.9);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+.location-markers {
+  position: relative;
+  height: 100%;
+}
+
+.marker {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #3498db;
+  border: 3px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+.marker:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.marker.from-marker {
+  background: #27ae60;
+  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.3);
+}
+
+.marker.to-marker {
+  background: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.3);
+}
+
+.marker-label {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.marker:hover .marker-label {
+  opacity: 1;
+}
+
+.route-line {
+  position: absolute;
+  height: 3px;
+  background: linear-gradient(90deg, #27ae60, #e74c3c);
+  transform-origin: left center;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.5);
+}
+
+.route-info {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.route-info h3 {
+  margin: 0 0 15px 0;
+  color: #333;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: white;
+  border-radius: 6px;
+}
+
+.label {
+  color: #666;
+  font-weight: 500;
+}
+
+.value {
+  font-weight: 600;
+  color: #333;
+}
+
+.traffic-Light {
+  color: #27ae60;
+}
+
+.traffic-Moderate {
+  color: #f39c12;
+}
+
+.traffic-Heavy {
+  color: #e74c3c;
+}
+
+.demo-note {
+  background: #f7fafc;
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.demo-note p {
+  margin: 5px 0;
+  color: #666;
+}
+
+.demo-note p:first-child {
+  font-weight: 600;
+  color: #333;
+}
