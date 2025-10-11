@@ -1,22 +1,39 @@
-.map-container {
-  max-width: 1000px;
-  margin: 0 auto;
+/* Map container */
+.map {
+  height: 400px;
+  width: 100%;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
 }
 
-.map-header {
+/* Suggestions dropdown */
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   background: white;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  text-align: center;
+  border: 1px solid #dee2e6;
+  border-top: none;
+  border-radius: 0 0 0.375rem 0.375rem;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
 }
 
-.map-header h2 {
-  margin: 0 0 10px 0;
-  color: #333;
+.suggestion {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  border-bottom: 1px solid #f8f9fa;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease-in-out;
 }
 
-.map-header p {
-  margin: 0;
-  color: #666;
+.suggestion:hover {
+  background-color: #f8f9fa;
+}
+
+.suggestion:last-child {
+  border-bottom: none;
 }

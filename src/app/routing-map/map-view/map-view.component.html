@@ -1,6 +1,77 @@
-<div class="map-container">
-  <div class="map-header">
-    <h2>🗺️ Map View Component</h2>
-    <p>Map integration component placeholder.</p>
+<div class="container-fluid p-4">
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold">From:</label>
+          <div class="position-relative">
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="fromQuery"
+              (input)="onFromInputChange(fromQuery)"
+              (blur)="hideSuggestions('from')"
+              placeholder="Enter origin location..."
+            />
+            <div *ngIf="showFromSuggestions" class="suggestions">
+              <div 
+                *ngFor="let suggestion of fromSuggestions" 
+                (mousedown)="selectFromLocation(suggestion)"
+                class="suggestion"
+              >
+                {{ suggestion.display_name }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold">To:</label>
+          <div class="position-relative">
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="toQuery"
+              (input)="onToInputChange(toQuery)"
+              (blur)="hideSuggestions('to')"
+              placeholder="Enter destination location..."
+            />
+            <div *ngIf="showToSuggestions" class="suggestions">
+              <div 
+                *ngFor="let suggestion of toSuggestions" 
+                (mousedown)="selectToLocation(suggestion)"
+                class="suggestion"
+              >
+                {{ suggestion.display_name }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div #mapContainer class="map mb-4"></div>
+
+  <!-- Route Info Panel -->
+  <div *ngIf="routeInfo" class="card">
+    <div class="card-header">
+      <h5 class="card-title mb-0">Route Information</h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-sm-6">
+          <strong>Distance:</strong> {{ formatDistance(routeInfo.distance) }}
+        </div>
+        <div class="col-sm-6">
+          <strong>Duration:</strong> {{ formatDuration(routeInfo.duration) }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Route Error -->
+  <div *ngIf="routeError" class="alert alert-warning" role="alert">
+    <strong>No route found</strong> between selected locations.
   </div>
 </div>
